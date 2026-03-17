@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>家庭资产管理系统</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>🏠 家庭资产管理系统</h1>
+      <button class="tab-hamburger" id="tabHamburger" aria-label="打开菜单">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <nav class="tab-nav-wrapper">
+      <nav class="tab-nav" id="tabNav">
+        <button class="tab-btn active" data-tab="trend">📈 资产趋势</button>
+        <button class="tab-btn" data-tab="distribution">🥧 成员资产占比</button>
+        <button class="tab-btn" data-tab="members">👤 成员管理</button>
+        <button class="tab-btn" data-tab="assets">💰 资产记录</button>
+      </nav>
+    </nav>
+
+    <div class="tab-content-container">
+      <div class="tab-content active" id="tab-trend">
+        <section class="charts-section">
+          <div class="chart-card">
+            <h3>📈 资产趋势</h3>
+            <div class="chart-container full-height">
+              <canvas id="assetTrendChart"></canvas>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="tab-content" id="tab-distribution">
+        <section class="charts-section">
+          <div class="chart-card">
+            <h3>🥧 成员资产占比</h3>
+            <div class="chart-container pie-full">
+              <canvas id="distributionChart"></canvas>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="tab-content" id="tab-members">
+        <section class="form-section">
+          <div class="form-grid single">
+            <div class="form-card">
+              <h3>👤 新增成员</h3>
+              <form id="memberForm">
+                <div class="form-group">
+                  <label for="memberName">成员姓名</label>
+                  <input type="text" id="memberName" name="name" required placeholder="请输入成员姓名">
+                </div>
+                <button type="submit" class="btn btn-primary">添加成员</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <section class="list-section">
+          <div class="list-grid single">
+            <div class="list-card">
+              <h3>👥 成员列表</h3>
+              <div class="table-container">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>成员名称</th>
+                      <th>创建时间</th>
+                      <th>操作</th>
+                    </tr>
+                  </thead>
+                  <tbody id="memberList">
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="tab-content" id="tab-assets">
+        <section class="form-section">
+          <div class="form-grid single">
+            <div class="form-card">
+              <h3>💰 新增资产记录</h3>
+              <form id="assetForm">
+                <div class="form-group">
+                  <label for="assetMember">选择成员</label>
+                  <select id="assetMember" name="member_id" required>
+                    <option value="">请选择成员</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="assetDate">日期</label>
+                    <input type="date" id="assetDate" name="date" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="assetAmount">金额 (元)</label>
+                    <input type="number" id="assetAmount" name="amount" step="0.01" min="0" required placeholder="0.00">
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">保存记录</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <section class="list-section">
+          <div class="list-grid single">
+            <div class="list-card">
+              <h3>📋 资产记录列表</h3>
+              <div class="table-container">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>成员</th>
+                      <th>日期</th>
+                      <th>金额</th>
+                      <th>操作</th>
+                    </tr>
+                  </thead>
+                  <tbody id="assetList">
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
